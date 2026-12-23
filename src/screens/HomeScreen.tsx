@@ -48,13 +48,14 @@ export default function HomeScreen() {
   const [assistantVisible, setAssistantVisible] = useState(false);
   const [assistantQuery, setAssistantQuery] = useState('');
   const chatScrollRef = useRef<ScrollView>(null);
+  const msgCounterRef = useRef(0);
   const [chatMessages, setChatMessages] = useState<
-    Array<{
+    {
       id: string;
       role: 'user' | 'assistant';
       text?: string;
       reply?: AssistantReply;
-    }>
+    }[]
   >([]);
   const [authModalVisible, setAuthModalVisible] = useState(false);
   const [statusBanner, setStatusBanner] = useState<string | null>(null);
@@ -62,10 +63,6 @@ export default function HomeScreen() {
   const [profileType, setProfileType] = useState<
     'standard' | 'pcos' | 'irregular' | 'menopause'
   >('standard');
-
-  useEffect(() => {
-    loadData();
-  }, []);
 
   const calculateCycleLength = (start: Date, end: Date): number => {
     return Math.max(
@@ -110,6 +107,11 @@ export default function HomeScreen() {
       console.error('Error loading data:', error);
     }
   };
+
+  useEffect(() => {
+    void loadData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const notify = (title: string, message: string) => {
     setStatusBanner(`${title}: ${message}`);
@@ -202,13 +204,17 @@ export default function HomeScreen() {
       return;
     }
     const localReply = askLocalAssistant(trimmed, phaseInfo);
+    msgCounterRef.current += 1;
+    const userId = `u-${msgCounterRef.current}`;
+    msgCounterRef.current += 1;
+    const botId = `a-${msgCounterRef.current}`;
     const userMsg = {
-      id: `u-${Date.now()}`,
+      id: userId,
       role: 'user' as const,
       text: trimmed,
     };
     const botMsg = {
-      id: `a-${Date.now() + 1}`,
+      id: botId,
       role: 'assistant' as const,
       reply: localReply,
     };
@@ -220,10 +226,11 @@ export default function HomeScreen() {
         if (!wikiReply) {
           return;
         }
+        msgCounterRef.current += 1;
         setChatMessages((prev) => [
           ...prev,
           {
-            id: `w-${Date.now() + 2}`,
+            id: `w-${msgCounterRef.current}`,
             role: 'assistant',
             reply: wikiReply,
           },

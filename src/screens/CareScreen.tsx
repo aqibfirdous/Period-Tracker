@@ -115,10 +115,37 @@ export default function CareScreen() {
   );
 
   useEffect(() => {
-    if (userLocation) {
-      loadOsmPlaces(userLocation, category, radiusKm);
+    if (!userLocation) {
+      return;
     }
-  }, [userLocation, category, radiusKm, loadOsmPlaces]);
+    let cancelled = false;
+    fetchNearbyOsmPlaces(userLocation, category, radiusKm)
+      .then((results) => {
+        if (!cancelled) {
+          setOsmError(null);
+          setOsmPlaces(results);
+        }
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          const message =
+            error instanceof Error
+              ? error.message
+              : 'Unable to fetch nearby places';
+          setOsmError(message);
+          setOsmPlaces([]);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setIsLoadingOsm(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [userLocation, category, radiusKm]);
 
   const handleUseGps = async () => {
     setIsLocating(true);

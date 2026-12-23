@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4D6D" />
+      <stop offset="100%" stop-color="#E11D48" />
+    </linearGradient>
+    <linearGradient id="petal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFE4E6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Soft rounded-compatible full bleed background -->
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)" />
+
+  <!-- Subtle outer halo ring -->
+  <circle cx="512" cy="512" r="320" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="28" />
+
+  <!-- Centered water-droplet / lotus emblem -->
+  <path
+    d="M512 220 C512 220 340 420 340 560 C340 662 417 744 512 744 C607 744 684 662 684 560 C684 420 512 220 512 220 Z"
+    fill="url(#petal)"
+  />
+
+  <!-- Inner crescent accent -->
+  <path
+    d="M486 430 C432 468 410 538 430 600 C448 656 498 690 554 686 C495 676 456 626 456 564 C456 510 470 464 486 430 Z"
+    fill="#FF4D6D"
+    fill-opacity="0.35"
+  />
+</svg>

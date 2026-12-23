@@ -30,10 +30,6 @@ const SettingsScreen: React.FC = () => {
   const [profiles, setProfiles] = useState<ConditionProfile[]>([]);
   const [authVisible, setAuthVisible] = useState(false);
 
-  useEffect(() => {
-    loadSettings();
-  }, []);
-
   const loadSettings = async () => {
     try {
       const appSettings = await storageService.getSettings();
@@ -43,6 +39,10 @@ const SettingsScreen: React.FC = () => {
       console.error('Error loading settings:', error);
     }
   };
+
+  useEffect(() => {
+    void loadSettings();
+  }, []);
 
   const handleProfileChange = async (profileType: string) => {
     if (settings) {

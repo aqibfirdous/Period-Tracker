@@ -323,11 +323,11 @@ export async function geocodeArea(
       continue;
     }
 
-    const results = (await response.json()) as Array<{
+    const results = (await response.json()) as {
       lat: string;
       lon: string;
       display_name: string;
-    }>;
+    }[];
 
     if (results.length) {
       return {

@@ -90,7 +90,7 @@ export function askLocalAssistant(
   }
 
   const tokens = expandQueryTokens(normalized);
-  const scored: Array<{ entry: KnowledgeEntry; score: number }> = [];
+  const scored: { entry: KnowledgeEntry; score: number }[] = [];
 
   for (const entry of LOCAL_KNOWLEDGE_BASE) {
     let score = 0;
